@@ -148,8 +148,8 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="relative z-10 border-t border-white/5 py-3 sm:py-4 w-full">
-        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 w-full">
+      <footer className="relative z-10 border-t border-white/5 py-3 sm:py-4 w-full flex justify-center">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 w-full flex flex-col items-center">
           <div className="flex flex-col items-center gap-1.5 text-center text-sm text-gray-400">
             <p>
               Powered by{" "}
