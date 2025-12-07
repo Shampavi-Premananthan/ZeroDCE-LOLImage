@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import ImageSlider from "./ImageSlider";
 
 interface ResultsViewProps {
   result: {
@@ -23,8 +23,6 @@ export default function ResultsView({
   onQualityEnhance,
   onReset,
 }: ResultsViewProps) {
-  const [sliderValue, setSliderValue] = useState(50);
-
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = result.enhancedUrl;
@@ -35,9 +33,9 @@ export default function ResultsView({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-10">
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14">
       {/* Header */}
-      <div className="flex items-center justify-between pb-2">
+      <div className="flex items-center justify-between pb-6 sm:pb-8 mb-2.5 sm:mb-4">
         <button onClick={onReset} className="btn btn-outline">
           <svg
             className="w-4 h-4"
@@ -56,87 +54,39 @@ export default function ResultsView({
       </div>
 
       {/* Image Comparison */}
-      <div className="card overflow-hidden p-4 sm:p-6">
-        <div className="relative w-full aspect-video bg-black/40">
-          <img
-            src={result.originalUrl}
-            alt="Original"
-            className="absolute inset-0 w-full h-full object-contain"
-          />
-          <div
-            className="absolute inset-0 overflow-hidden"
-            style={{ clipPath: `inset(0 ${100 - sliderValue}% 0 0)` }}
-          >
-            <img
-              src={result.enhancedUrl}
-              alt="Enhanced"
-              className="absolute inset-0 w-full h-full object-contain"
-            />
-          </div>
-
-          {/* Slider Control */}
-          <div
-            className="absolute inset-y-0 w-0.5 bg-white/80"
-            style={{ left: `${sliderValue}%` }}
-          >
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white shadow-lg flex items-center justify-center">
-              <svg
-                className="w-5 h-5 text-gray-900"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                viewBox="0 0 24 24"
-              >
-                <path d="M8 9l4-4 4 4M16 15l-4 4-4-4" />
-              </svg>
-            </div>
-          </div>
-
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={sliderValue}
-            onChange={(e) => setSliderValue(Number(e.target.value))}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
-          />
-
-          {/* Labels */}
-          <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-lg bg-black/70 backdrop-blur-sm">
-            <span className="text-xs font-medium text-white">Original</span>
-          </div>
-          <div className="absolute bottom-4 right-4 px-3 py-1.5 rounded-lg bg-black/70 backdrop-blur-sm">
-            <span className="text-xs font-medium text-white">Enhanced</span>
-          </div>
-        </div>
+      <div className="card overflow-hidden p-6 sm:p-8 lg:p-10 mb-2.5 sm:mb-4">
+        <ImageSlider
+          originalUrl={result.originalUrl}
+          enhancedUrl={result.enhancedUrl}
+        />
       </div>
 
       {/* Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-        <div className="card p-6 text-center">
-          <div className="text-xs text-gray-400 mb-2">PSNR</div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-9 lg:gap-10 mb-2.5 sm:mb-4">
+        <div className="card px-6 py-7 sm:py-8 text-center space-y-2">
+          <div className="text-xs text-gray-400 tracking-wide">PSNR</div>
           <div className="text-2xl font-bold text-white">
             {result.psnr.toFixed(2)}
           </div>
-          <div className="text-xs text-gray-500 mt-1">dB</div>
+          <div className="text-xs text-gray-500">dB</div>
         </div>
-        <div className="card p-6 text-center">
-          <div className="text-xs text-gray-400 mb-2">SSIM</div>
+        <div className="card px-6 py-7 sm:py-8 text-center space-y-2">
+          <div className="text-xs text-gray-400 tracking-wide">SSIM</div>
           <div className="text-2xl font-bold text-white">
             {result.ssim.toFixed(3)}
           </div>
         </div>
-        <div className="card p-6 text-center">
-          <div className="text-xs text-gray-400 mb-2">Time</div>
+        <div className="card px-6 py-7 sm:py-8 text-center space-y-2">
+          <div className="text-xs text-gray-400 tracking-wide">Time</div>
           <div className="text-2xl font-bold text-white">
             {result.processingTime.toFixed(2)}
           </div>
-          <div className="text-xs text-gray-500 mt-1">sec</div>
+          <div className="text-xs text-gray-500">sec</div>
         </div>
       </div>
 
       {/* Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 pt-4 sm:pt-6 mb-2.5 sm:mb-4">
         <button onClick={handleDownload} className="btn btn-primary">
           <svg
             className="w-4 h-4"

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; background: #1a1a2e; }
+        canvas { display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="c"></canvas>
+    <script>
+        const canvas = document.getElementById('c');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 800;
+        canvas.height = 450;
+        
+        // Create dark low-light gradient background
+        const grad = ctx.createLinearGradient(0, 0, 0, 450);
+        grad.addColorStop(0, '#0a0a1a');
+        grad.addColorStop(1, '#1a1a2e');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 800, 450);
+        
+        // Add some dim "building" silhouettes
+        ctx.fillStyle = '#0d0d1f';
+        ctx.fillRect(50, 250, 120, 200);
+        ctx.fillRect(200, 200, 100, 250);
+        ctx.fillRect(330, 280, 140, 170);
+        ctx.fillRect(500, 220, 110, 230);
+        ctx.fillRect(640, 260, 130, 190);
+        
+        // Add very dim "windows"
+        ctx.fillStyle = '#1a1a30';
+        for(let i = 0; i < 5; i++) {
+            for(let j = 0; j < 8; j++) {
+                ctx.fillRect(60 + i*20, 270 + j*20, 12, 15);
+                ctx.fillRect(210 + i*16, 220 + j*20, 10, 15);
+                ctx.fillRect(650 + i*20, 280 + j*20, 12, 15);
+            }
+        }
+        
+        // Add noise
+        const imageData = ctx.getImageData(0, 0, 800, 450);
+        for(let i = 0; i < imageData.data.length; i += 4) {
+            const noise = Math.random() * 20 - 10;
+            imageData.data[i] += noise;
+            imageData.data[i+1] += noise;
+            imageData.data[i+2] += noise;
+        }
+        ctx.putImageData(imageData, 0, 0);
+        
+        // Save as PNG
+        canvas.toBlob(function(blob) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'dummy_original.png';
+            a.click();
+        });
+    </script>
+</body>
+</html>

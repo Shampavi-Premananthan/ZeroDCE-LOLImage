@@ -4,7 +4,6 @@ import { useState, useCallback } from "react";
 import Header from "@/components/Header";
 import DropZone from "@/components/DropZone";
 import ResultsView from "@/components/ResultsView";
-import FeatureCards from "@/components/FeatureCards";
 
 interface EnhanceResult {
   sessionId: string;
@@ -136,23 +135,6 @@ export default function Home() {
                   isProcessing={isProcessing}
                   error={error}
                 />
-              </section>
-
-              {/* Features Section */}
-              <section
-                id="features"
-                className="pt-20 pb-16 w-full max-w-5xl mx-auto flex flex-col items-center"
-              >
-                <div className="text-center mb-20">
-                  <h2 className="text-xl sm:text-2xl font-semibold text-white mb-3">
-                    Two-Tier Processing
-                  </h2>
-                  <p className="text-sm text-gray-400">
-                    Fast mode for instant results, quality mode for maximum
-                    detail
-                  </p>
-                </div>
-                <FeatureCards />
               </section>
             </div>
           ) : (

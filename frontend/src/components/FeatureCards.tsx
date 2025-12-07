@@ -31,26 +31,11 @@ const features = [
     desc: "SwinIR transformer for maximum detail recovery",
     color: "from-purple-400 to-pink-500",
   },
-  {
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-      </svg>
-    ),
-    title: "Quality Metrics",
-    desc: "PSNR & SSIM analysis for quantitative validation",
-    color: "from-emerald-400 to-teal-500",
-  },
 ];
 
 export default function FeatureCards() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-5xl mx-auto">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-4xl mx-auto">
       {features.map((f, i) => (
         <div key={i} className="card p-7 group">
           <div
