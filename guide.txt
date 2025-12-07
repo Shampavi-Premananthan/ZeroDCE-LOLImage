@@ -1,0 +1,92 @@
+This is the text version of the provided images:
+
+Page 1
+
+AI-POWERED LOW-LIGHT IMAGE RESTORATION AND QUALITY ANALYZER
+
+Use Case 02: AI-Powered Low-Light Image Restoration and Quality Analyzer
+
+Develop an AI-driven web application that enhances low-light or noisy images, improving visibility and color balance while preserving image details. The system provides a side-by-side comparison interface and performance metrics to evaluate enhancement quality.
+
+Key Features:
+
+Upload low-quality or dimly lit images.
+
+AI automatically enhances brightness, contrast, and clarity.
+
+Users can compare "Before" and "After" results.
+
+Reports enhancement metrics like PSNR and SSIM.
+
+Optional user feedback loop for fine-tuning model predictions.
+
+Page 2
+
+Use Case 02: AI-Powered Low-Light Image Restoration and Quality Analyzer
+
+Input:
+
+Low-light or noisy RGB images (JPG/PNG).
+
+AI Components:
+
+Deep Learning Enhancement Model: Zero-DCE / U-Net / SwinIR (PyTorch-based).
+
+Preprocessing: OpenCV for normalization, resizing, and denoising.
+
+Quality Analysis: PSNR and SSIM computation for improvement validation.
+
+Expected Output:
+
+Enhanced image with improved visibility and detail.
+
+Quantitative enhancement report (metrics).
+
+Downloadable result and comparison visualization.
+
+Use Case 02: AI-Powered Low-Light Image Restoration and Quality Analyzer
+
+Deliverables:
+
+End-to-end image enhancement system with web interface.
+
+AI model implementation and inference logic documentation.
+
+Quality assessment dashboard (Before-After view + metrics).
+
+Technical documentation with architecture diagrams and evaluation summary.
+
+AI Components:
+
+Hands-on exposure to deep learning model integration.
+
+Understanding image enhancement and restoration techniques.
+
+Experience building and deploying AI inference APIs.
+
+Full-stack coordination between frontend, backend, and AI components.
+
+Page 3
+
+What Is Needed From You
+
+The student group is expected to analyze the enhancement requirements (target image types, enhancement level, evaluation metrics) and document a clear problem definition and system boundary.
+
+Students will work directly with the assigned project mentors, who will provide technical guidance, review deliverables, and ensure alignment between project expectations and progress.
+
+The project will follow the Agile methodology, emphasizing incremental development (Model Evaluation → Backend Integration → Frontend Visualization → Final Deployment).
+
+A weekly progress meeting will be scheduled with the mentor to review outcomes, discuss technical blockers, and refine the solution approach.
+
+The group is free to experiment with existing open-source enhancement models (e.g., Zero-DCE, Uformer, SwinIR) or propose their own lightweight versions, provided the end-to-end use case (upload → enhance → compare → analyze) is demonstrated.
+
+Students can choose the full-stack technology stack (React, Flask, FastAPI, Node.js, etc.) depending on team skills, with recommendations available from mentors if needed.
+
+All project source code must be version-controlled in a pre-approved GitHub repository, and all design documents, sprint notes, and reports should be maintained in a shared cloud workspace (Google Drive or similar).
+
+Page 4
+
+Summary of the Projects
+
+Use Case	Focus	Output Type	Skill Coverage
+AI-Based Image Enhancement Web App	Computer Vision (DL)	Enhanced images, metrics	CV, Deep Learning, API Integration
