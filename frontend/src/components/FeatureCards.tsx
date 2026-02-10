@@ -29,7 +29,7 @@ const features = [
     ),
     title: "Quality Mode",
     desc: "SwinIR transformer for maximum detail recovery",
-    color: "from-purple-400 to-pink-500",
+    color: "from-[#F0B100] to-[#E17100]",
   },
 ];
 

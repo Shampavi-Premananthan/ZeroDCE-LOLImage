@@ -54,7 +54,7 @@ export default function ResultsView({
       </div>
 
       {/* Image Comparison */}
-      <div className="w-full card overflow-hidden p-0 sm:p-0 border-0 bg-transparent shadow-2xl shadow-indigo-500/20 rounded-2xl">
+      <div className="w-full card overflow-hidden p-0 sm:p-0 border-0 bg-transparent shadow-2xl shadow-[#F0B100]/20 rounded-2xl">
         <ImageSlider
           originalUrl={result.originalUrl}
           enhancedUrl={result.enhancedUrl}
@@ -63,7 +63,7 @@ export default function ResultsView({
 
       {/* Actions */}
       <div className="flex flex-wrap justify-center gap-6 mx-auto">
-        <button onClick={handleDownload} className="btn btn-primary min-w-[240px] h-14 text-base shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/30 hover:-translate-y-0.5 transition-all">
+        <button onClick={handleDownload} className="btn btn-primary min-w-[240px] h-14 text-base shadow-lg shadow-[#F0B100]/20 hover:shadow-[#F0B100]/30 hover:-translate-y-0.5 transition-all">
           <svg
             className="w-5 h-5"
             fill="none"
@@ -111,21 +111,21 @@ export default function ResultsView({
           <div className="text-4xl font-bold text-white tracking-tight">
             {result.psnr.toFixed(2)}
           </div>
-          <div className="text-xs text-indigo-400 font-medium">dB</div>
+          <div className="text-xs text-[#F0B100] font-medium">dB</div>
         </div>
         <div className="card w-full sm:w-auto min-w-[200px] px-8 py-8 text-center space-y-3 hover:bg-white/[0.04] transition-colors border-white/10 bg-white/[0.02]">
           <div className="text-xs font-bold text-gray-500 tracking-[0.2em] uppercase">SSIM</div>
           <div className="text-4xl font-bold text-white tracking-tight">
             {result.ssim.toFixed(3)}
           </div>
-          <div className="text-xs text-indigo-400 font-medium">Index</div>
+          <div className="text-xs text-[#F0B100] font-medium">Index</div>
         </div>
         <div className="card w-full sm:w-auto min-w-[200px] px-8 py-8 text-center space-y-3 hover:bg-white/[0.04] transition-colors border-white/10 bg-white/[0.02]">
           <div className="text-xs font-bold text-gray-500 tracking-[0.2em] uppercase">Processing</div>
           <div className="text-4xl font-bold text-white tracking-tight">
             {result.processingTime.toFixed(2)}
           </div>
-          <div className="text-xs text-indigo-400 font-medium">Seconds</div>
+          <div className="text-xs text-[#F0B100] font-medium">Seconds</div>
         </div>
       </div>
     </div>

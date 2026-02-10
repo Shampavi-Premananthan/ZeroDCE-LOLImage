@@ -6,7 +6,7 @@ export default function Header() {
       <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10">
         <div className="flex items-center h-24">
           <div className="flex items-center gap-4">
-            <div className="w-9 h-9 rounded-lg bg-linear-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-linear-to-br from-[#F0B100] to-[#E17100] flex items-center justify-center">
               <svg
                 className="w-5 h-5 text-white"
                 fill="none"
@@ -18,7 +18,7 @@ export default function Header() {
               </svg>
             </div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-bold text-white">LumiAI</h1>
+              <h1 className="text-xl font-bold text-white">LUMIAI</h1>
               <div className="badge text-[0.7rem] sm:text-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 Beta

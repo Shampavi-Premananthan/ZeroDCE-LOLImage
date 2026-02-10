@@ -109,7 +109,7 @@ export default function ImageSlider({
         {/* Slider Handle */}
         <div
           className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white shadow-2xl flex items-center justify-center transition-all duration-200 ${
-            isDragging ? "scale-110 shadow-indigo-500/50" : "hover:scale-105"
+            isDragging ? "scale-110 shadow-[#F0B100]/50" : "hover:scale-105"
           }`}
         >
           <svg
@@ -134,7 +134,7 @@ export default function ImageSlider({
 
       {/* Position Indicator (Optional) */}
       {isDragging && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-indigo-500/90 backdrop-blur-sm border border-indigo-400/30">
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-[#F0B100]/90 backdrop-blur-sm border border-[#F0B100]/30">
           <span className="text-xs font-semibold text-white">
             {Math.round(sliderPosition)}%
           </span>

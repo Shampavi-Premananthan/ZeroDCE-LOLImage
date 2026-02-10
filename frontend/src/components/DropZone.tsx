@@ -48,7 +48,7 @@ export default function DropZone({
         }}
         className={`card p-14 sm:p-16 cursor-pointer transition-all ${
           isDragging
-            ? "border-indigo-500/50 bg-indigo-500/5"
+            ? "border-[#F0B100]/50 bg-[#F0B100]/5"
             : "hover:border-white/10"
         }`}
       >
@@ -76,9 +76,9 @@ export default function DropZone({
           </div>
         ) : (
           <div className="text-center space-y-10">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-indigo-500/10 border-2 border-dashed border-indigo-500/30">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[#F0B100]/10 border-2 border-dashed border-[#F0B100]/30">
               <svg
-                className="w-10 h-10 text-indigo-400"
+                className="w-10 h-10 text-[#F0B100]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
@@ -92,7 +92,7 @@ export default function DropZone({
               <h3 className="text-lg font-semibold text-white">Upload Image</h3>
               <p className="text-sm text-gray-400">
                 Drop your image here or{" "}
-                <span className="text-indigo-400 font-medium">
+                <span className="text-[#F0B100] font-medium">
                   browse files
                 </span>
               </p>

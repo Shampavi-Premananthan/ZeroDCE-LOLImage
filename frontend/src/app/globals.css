@@ -115,13 +115,13 @@ ol {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  background: linear-gradient(135deg, #F0B100 0%, #E17100 100%);
   color: white;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  box-shadow: 0 4px 12px rgba(240, 177, 0, 0.2);
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 6px 16px rgba(240, 177, 0, 0.3);
   transform: translateY(-1px);
 }
 
@@ -157,14 +157,14 @@ ol {
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: rgba(99, 102, 241, 0.1);
-  color: #a5b4fc;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  background: rgba(240, 177, 0, 0.1);
+  color: #F0B100;
+  border: 1px solid rgba(240, 177, 0, 0.2);
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  background: linear-gradient(135deg, #F0B100 0%, #E17100 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -179,7 +179,7 @@ ol {
 
 .spinner {
   border: 2px solid rgba(255, 255, 255, 0.1);
-  border-top-color: #6366f1;
+  border-top-color: #F0B100;
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }

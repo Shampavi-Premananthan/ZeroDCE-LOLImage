@@ -13,7 +13,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "LumiAI - Low-Light Image Enhancer",
+  title: "LUMIAI - Low-Light Image Enhancer",
   description:
     "AI-Powered Low-Light Image Restoration and Quality Analyzer - Enhance your dark photos with deep learning",
 };

@@ -111,9 +111,9 @@ export default function Home() {
             <div className="space-y-24 sm:space-y-28 lg:space-y-32 flex flex-col items-center">
               {/* Hero Section */}
               <section className="text-center pt-8 sm:pt-12 pb-10 w-full max-w-3xl mx-auto">
-                <div className="hero-badge inline-flex items-center gap-3 rounded-full bg-indigo-500/15 border border-indigo-500/30 mb-14">
-                  <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-                  <span className="text-sm font-medium text-indigo-200">
+                <div className="hero-badge inline-flex items-center gap-3 rounded-full bg-[#F0B100]/15 border border-[#F0B100]/30 mb-14">
+                  <span className="w-2 h-2 rounded-full bg-[#F0B100] animate-pulse"></span>
+                  <span className="text-sm font-medium text-[#F0B100]">
                     AI-Powered Enhancement
                   </span>
                 </div>
@@ -153,11 +153,11 @@ export default function Home() {
           <div className="flex flex-col items-center gap-1.5 text-center text-sm text-gray-400">
             <p>
               Powered by{" "}
-              <span className="text-indigo-400 font-medium">Zero-DCE</span> &{" "}
-              <span className="text-purple-400 font-medium">SwinIR</span>
+              <span className="text-[#F0B100] font-medium">Zero-DCE</span> &{" "}
+              <span className="text-[#E17100] font-medium">SwinIR</span>
             </p>
             <p className="text-xs text-gray-500">
-              © 2025 LumiAI. Academic Project.
+              © 2025 LUMIAI. Academic Project.
             </p>
           </div>
         </div>

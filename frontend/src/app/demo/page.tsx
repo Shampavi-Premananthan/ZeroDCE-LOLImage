@@ -68,28 +68,28 @@ export default function Demo() {
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-300">
                   <li className="flex items-start gap-2">
-                    <span className="text-indigo-400 mt-1">•</span>
+                    <span className="text-[#F0B100] mt-1">•</span>
                     <span>
                       <strong>Click and Drag:</strong> Click anywhere on the image
                       and drag left or right
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-indigo-400 mt-1">•</span>
+                    <span className="text-[#F0B100] mt-1">•</span>
                     <span>
                       <strong>Touch Support:</strong> Works on mobile devices with
                       touch gestures
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-indigo-400 mt-1">•</span>
+                    <span className="text-[#F0B100] mt-1">•</span>
                     <span>
                       <strong>Visual Feedback:</strong> The handle scales and shows
                       position percentage while dragging
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-indigo-400 mt-1">•</span>
+                    <span className="text-[#F0B100] mt-1">•</span>
                     <span>
                       <strong>Smooth Transitions:</strong> All animations are
                       optimized for a premium feel
@@ -123,7 +123,7 @@ export default function Demo() {
               </div>
 
               {/* Features */}
-              <div className="card p-6 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 border-indigo-500/20">
+              <div className="card p-6 bg-gradient-to-br from-[#F0B100]/5 to-[#E17100]/5 border-[#F0B100]/20">
                 <h3 className="text-lg font-semibold text-white mb-4">
                   Component Features
                 </h3>
@@ -164,12 +164,12 @@ export default function Demo() {
           <div className="flex flex-col items-center gap-1.5 text-center text-sm text-gray-400">
             <p>
               Image Slider Demo -{" "}
-              <span className="text-indigo-400 font-medium">
+              <span className="text-[#F0B100] font-medium">
                 AI-Powered Enhancement
               </span>
             </p>
             <p className="text-xs text-gray-500">
-              © 2025 LumiAI. Academic Project.
+              © 2025 LUMIAI. Academic Project.
             </p>
           </div>
         </div>
