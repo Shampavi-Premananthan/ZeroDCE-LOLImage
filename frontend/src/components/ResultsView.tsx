@@ -7,10 +7,8 @@ interface ResultsViewProps {
     sessionId: string;
     originalUrl: string;
     enhancedUrl: string;
-    brightnessImprovement: number; // Percentage increase in brightness
-    contrastEnhancement: number; // Contrast improvement ratio
-    sharpnessScore: number; // Average gradient (detail preservation)
-    colorfulness: number; // Color richness metric
+    psnr: number;
+    ssim: number;
     mode: "fast" | "quality";
     processingTime: number;
   };
