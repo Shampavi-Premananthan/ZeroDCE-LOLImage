@@ -80,22 +80,22 @@ export default function ImageSlider({
       onTouchMove={handleTouchMove}
       onClick={handleClick}
     >
-      {/* Original Image (Background) */}
+      {/* Enhanced Image (Background) */}
       <img
-        src={originalUrl}
-        alt="Original low-light image"
+        src={enhancedUrl}
+        alt="Enhanced image"
         className="absolute inset-0 w-full h-full object-contain pointer-events-none"
         draggable={false}
       />
 
-      {/* Enhanced Image (Clipped) */}
+      {/* Original Image (Clipped) */}
       <div
         className="absolute inset-0 overflow-hidden"
         style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
       >
         <img
-          src={enhancedUrl}
-          alt="Enhanced image"
+          src={originalUrl}
+          alt="Original low-light image"
           className="absolute inset-0 w-full h-full object-contain pointer-events-none"
           draggable={false}
         />
