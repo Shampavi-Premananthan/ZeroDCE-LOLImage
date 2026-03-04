@@ -34,6 +34,9 @@ export default function Home() {
       const response = await fetch(`${BACKEND_URL}/api/enhance/fast`, {
         method: "POST",
         body: formData,
+        headers: {
+          "ngrok-skip-browser-warning": "true",
+        },
       });
 
       const data = await response.json();
@@ -67,7 +70,10 @@ export default function Home() {
     try {
       const response = await fetch(`${BACKEND_URL}/api/enhance/quality`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+        },
         body: JSON.stringify({ session_id: result.sessionId }),
       });
 
