@@ -35,13 +35,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS Configuration - Allow Next.js frontend
+# CORS Configuration - Allow Next.js frontend + Vercel + ngrok
+ALLOWED_ORIGINS = os.environ.get(
+    "ALLOWED_ORIGINS",
+    "http://localhost:3000,http://127.0.0.1:3000"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"https://.*\.vercel\.app|https://.*\.ngrok-free\.app|https://.*\.ngrok\.io",  # Allow all Vercel + ngrok
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
