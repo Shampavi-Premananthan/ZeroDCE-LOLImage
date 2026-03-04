@@ -121,7 +121,8 @@ export default function Demo() {
                       Peak Signal-to-Noise Ratio
                     </strong>
                     <p className="mt-1">
-                      Measures difference from original. Low values expected when comparing enhanced vs dark input.
+                      Measures difference from original. Low values expected
+                      when comparing enhanced vs dark input.
                     </p>
                   </div>
                 </div>
@@ -145,7 +146,8 @@ export default function Demo() {
                       Structural Similarity Index
                     </strong>
                     <p className="mt-1">
-                      Measures similarity to original. Low values expected since enhanced image looks very different.
+                      Measures similarity to original. Low values expected since
+                      enhanced image looks very different.
                     </p>
                   </div>
                 </div>
@@ -198,8 +200,9 @@ export default function Demo() {
                       SSIM evaluates image quality based on three components:
                       luminance, contrast, and structure. Developed by Wang et
                       al. (2004), it better correlates with human perception
-                      than PSNR. Range: 0 to 1. Higher values indicate better quality 
-                      when compared to ground truth (1 = identical images, ~0.80+ is considered good).
+                      than PSNR. Range: 0 to 1. Higher values indicate better
+                      quality when compared to ground truth (1 = identical
+                      images, ~0.80+ is considered good).
                     </p>
                     <ul className="text-sm text-gray-400 space-y-1 mt-2">
                       <li>
@@ -226,11 +229,11 @@ export default function Demo() {
                     <p className="text-sm text-yellow-200/90">
                       <strong>Important:</strong> In this application, metrics
                       compare the enhanced output vs. the original dark input
-                      (not ground truth). Low values are expected and normal — 
-                      they simply show the enhanced image is very different from 
-                      the dark original. This does NOT indicate poor quality. 
-                      Our model achieves ~20 dB PSNR and ~0.80 SSIM when properly 
-                      evaluated against ground truth.
+                      (not ground truth). Low values are expected and normal -
+                      they simply show the enhanced image is very different from
+                      the dark original. This does NOT indicate poor quality.
+                      Our model achieves ~20 dB PSNR and ~0.80 SSIM when
+                      properly evaluated against ground truth.
                     </p>
                   </div>
                 </div>
