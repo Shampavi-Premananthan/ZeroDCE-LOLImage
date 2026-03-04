@@ -15,6 +15,9 @@ interface EnhanceResult {
   processingTime: number;
 }
 
+const BACKEND_URL =
+  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+
 export default function Home() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [result, setResult] = useState<EnhanceResult | null>(null);
@@ -28,7 +31,7 @@ export default function Home() {
       const formData = new FormData();
       formData.append("image", file);
 
-      const response = await fetch("http://localhost:8000/api/enhance/fast", {
+      const response = await fetch(`${BACKEND_URL}/api/enhance/fast`, {
         method: "POST",
         body: formData,
       });
@@ -62,14 +65,11 @@ export default function Home() {
     setError(null);
 
     try {
-      const response = await fetch(
-        "http://localhost:8000/api/enhance/quality",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ session_id: result.sessionId }),
-        }
-      );
+      const response = await fetch(`${BACKEND_URL}/api/enhance/quality`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: result.sessionId }),
+      });
 
       const data = await response.json();
 
@@ -87,7 +87,7 @@ export default function Home() {
               mode: "quality",
               processingTime: data.processing_time,
             }
-          : null
+          : null,
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : "An error occurred");
