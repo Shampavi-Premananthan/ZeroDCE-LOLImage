@@ -142,6 +142,74 @@ export default function Home() {
                   error={error}
                 />
               </section>
+
+              {/* Spacer */}
+              <div className="h-8 sm:h-12"></div>
+
+              {/* Metrics Info Section */}
+              <section className="w-full max-w-4xl mx-auto">
+                <div className="card p-6 sm:p-8 bg-gradient-to-br from-white/[0.02] to-white/[0.01] border-white/10">
+                  <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                    <svg
+                      className="w-5 h-5 text-[#F0B100]"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    Quality Metrics Explained
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <div className="space-y-2">
+                      <h4 className="font-medium text-[#F0B100]">
+                        PSNR (Peak Signal-to-Noise Ratio)
+                      </h4>
+                      <p className="text-gray-400">
+                        Measures the ratio between maximum signal power and
+                        noise. Calculated as:
+                      </p>
+                      <code className="block bg-black/50 p-3 rounded-lg text-sm text-[#F0B100] font-mono border border-[#F0B100]/20">
+                        PSNR = 10 × log₁₀(255² / MSE)
+                      </code>
+                      <p className="text-gray-500 text-xs">
+                        Higher values traditionally indicate better quality when
+                        compared to ground truth.
+                      </p>
+                    </div>
+                    <div className="space-y-2">
+                      <h4 className="font-medium text-[#F0B100]">
+                        SSIM (Structural Similarity Index)
+                      </h4>
+                      <p className="text-gray-400">
+                        Evaluates image quality based on luminance, contrast,
+                        and structure preservation.
+                      </p>
+                      <p className="text-gray-500 text-xs mt-2">
+                        Based on Wang et al. (2004) with 11×11 Gaussian window
+                        (σ=1.5), stability constants K₁=0.01, K₂=0.03.
+                      </p>
+                      <p className="text-gray-500 text-xs">
+                        Range: 0 to 1. Higher values indicate better quality
+                        when compared to ground truth (1 = identical images, is
+                        considered good).
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg">
+                    <p className="text-xs text-yellow-200/80">
+                      <strong>Important:</strong> In this app, metrics compare
+                      enhanced vs. original dark input (not ground truth). Low
+                      values are expected and normal. <br /> They simply show
+                      the enhanced image is very different from the dark
+                      original. This does NOT indicate poor quality. Our model
+                      achieves ~20 dB PSNR and ~0.80 SSIM when properly
+                      evaluated against ground truth.
+                    </p>
+                  </div>
+                </div>
+              </section>
             </div>
           ) : (
             <ResultsView
