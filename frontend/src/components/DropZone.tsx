@@ -2,6 +2,19 @@
 
 import { useCallback, useState, useRef } from "react";
 
+const API_URL = "https://nonascetical-unapproved-emmie.ngrok-free.dev"; // Kaggle backend URL
+
+export async function enhanceImage(file: File) {
+  const formData = new FormData();
+  formData.append("image", file);
+  const res = await fetch(`${API_URL}/api/enhance/fast`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) throw new Error("Failed to enhance image");
+  return await res.json();
+}
+
 interface DropZoneProps {
   onUpload: (file: File) => void;
   isProcessing: boolean;

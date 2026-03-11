@@ -16,7 +16,7 @@ interface EnhanceResult {
 }
 
 const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_BACKEND_URL || "https://nonascetical-unapproved-emmie.ngrok-free.dev";
 
 export default function Home() {
   const [isProcessing, setIsProcessing] = useState(false);
