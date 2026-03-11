@@ -9,7 +9,6 @@ import os
 import time
 import random
 import asyncio
-import requests
 from io import BytesIO
 from typing import Dict, Any, Optional
 
@@ -25,7 +24,7 @@ class ImageService:
             os.path.dirname(__file__), "..", "..", "uploads"
         )
         os.makedirs(self.upload_dir, exist_ok=True)
-        self.base_url = os.environ.get("BACKEND_BASE_URL", "https://nonascetical-unapproved-emmie.ngrok-free.dev")
+        self.base_url = os.environ.get("BACKEND_BASE_URL", "http://localhost:8000")
 
     async def process_fast(
         self,
@@ -40,28 +39,22 @@ class ImageService:
         with open(original_path, "wb") as f:
             f.write(contents)
 
-        # Send image to Kaggle for inference (no local fallback)
-        kaggle_url = os.environ.get("KAGGLE_INFERENCE_URL")
-        if not kaggle_url:
-            raise Exception("Kaggle inference URL not set. Set KAGGLE_INFERENCE_URL environment variable.")
-        files = {"file": (original_filename, contents, f"image/{extension}")]
-        response = requests.post(kaggle_url, files=files)
-        if response.status_code == 200:
-            enhanced_img_bytes = response.content
-            enhanced_filename = f"{session_id}_fast.{extension}"
-            enhanced_path = os.path.join(self.upload_dir, enhanced_filename)
-            with open(enhanced_path, "wb") as f:
-                f.write(enhanced_img_bytes)
-            psnr, ssim = self._calculate_mock_metrics(mode="fast")
-            return {
-                "original_url": f"{self.base_url}/uploads/{original_filename}",
-                "enhanced_url": f"{self.base_url}/uploads/{enhanced_filename}",
-                "psnr": psnr,
-                "ssim": ssim,
-                "processing_time": round(time.time() - start_time, 2),
-            }
-        else:
-            raise Exception(f"Kaggle inference failed: {response.text}")
+        img = Image.open(BytesIO(contents))
+        enhanced_img = await self._apply_fast_enhancement(img)
+
+        enhanced_filename = f"{session_id}_fast.{extension}"
+        enhanced_path = os.path.join(self.upload_dir, enhanced_filename)
+        enhanced_img.save(enhanced_path)
+
+        psnr, ssim = self._calculate_mock_metrics(mode="fast")
+
+        return {
+            "original_url": f"{self.base_url}/uploads/{original_filename}",
+            "enhanced_url": f"{self.base_url}/uploads/{enhanced_filename}",
+            "psnr": psnr,
+            "ssim": ssim,
+            "processing_time": round(time.time() - start_time, 2),
+        }
 
     async def process_quality(self, session_id: str) -> Dict[str, Any]:
         start_time = time.time()
