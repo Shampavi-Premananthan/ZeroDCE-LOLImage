@@ -2,7 +2,8 @@
 
 import { useCallback, useState, useRef } from "react";
 
-const API_URL = "https://nonascetical-unapproved-emmie.ngrok-free.dev"; // Kaggle backend URL
+const API_URL =
+  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000";
 
 export async function enhanceImage(file: File) {
   const formData = new FormData();
@@ -10,6 +11,7 @@ export async function enhanceImage(file: File) {
   const res = await fetch(`${API_URL}/api/enhance/fast`, {
     method: "POST",
     body: formData,
+    headers: { "ngrok-skip-browser-warning": "true" },
   });
   if (!res.ok) throw new Error("Failed to enhance image");
   return await res.json();

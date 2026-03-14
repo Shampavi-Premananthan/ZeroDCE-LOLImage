@@ -19,24 +19,51 @@ Before you start, make sure you have the following installed on your computer:
 
 ---
 
+### 🏗️ Architecture
+
+```
+Browser (Next.js)  →  FastAPI proxy (localhost:8000)  →  Kaggle Notebook (via ngrok)
+```
+
+The FastAPI backend acts as a **proxy**: the frontend never talks directly to Kaggle. This means you can change the ngrok URL in one place without redeploying the frontend.
+
+---
+
 ### 🛠️ Installation
 
 Follow these steps one by one.
 
-#### 1. Setup the Backend (Server)
+#### 1. Setup the Backend (FastAPI Proxy)
 
-Open your terminal (Command Prompt/PowerShell on Windows, Terminal on Mac/Linux) and navigate to the project folder.
+Open your terminal and navigate to the project root folder.
 
 ```bash
-# Install the required Python libraries
-pip install -r requirements.txt
+# Install required Python libraries for the backend proxy
+pip install -r backend/requirements.txt
 ```
 
-*Tip: If `pip` doesn't work, try using `pip3` instead.*
+*Tip: If `pip` doesn't work, try `pip3`.*
+
+Then, configure the Kaggle ngrok URL:
+
+```bash
+# Create the backend config file from the example
+copy backend\.env.example backend\.env      # Windows
+# cp backend/.env.example backend/.env      # Mac / Linux
+```
+
+Open `backend/.env` and set your ngrok URL:
+
+```
+KAGGLE_NGROK_URL=https://xxxx-xx-xx-xx-xx.ngrok-free.app
+ALLOWED_ORIGINS=http://localhost:3000
+```
+
+> **How to get the ngrok URL:** Run your Kaggle notebook that starts the FastAPI server with ngrok. The notebook will print a URL like `https://xxxx.ngrok-free.app`. Paste that as `KAGGLE_NGROK_URL`. Every time the Kaggle session restarts, update this value.
 
 #### 2. Setup the Frontend (User Interface)
 
-Open a new terminal window (or tab) and run the following commands:
+Open a new terminal window and run:
 
 ```bash
 # Go to the frontend folder
@@ -46,23 +73,31 @@ cd frontend
 npm install
 ```
 
+The frontend already has a `.env.local` file pointing to `http://localhost:8000` (the local FastAPI proxy). No changes needed.
+
 ---
 
 ### ▶️ How to Run the App
 
 You need to run both the backend and frontend at the same time.
 
-#### Step 1: Start the Backend
+#### Step 1: Start the Kaggle Notebook
 
-In your main project folder (where `run.py` is located):
+Open your Kaggle notebook and run all cells. Wait until you see the ngrok URL printed out. Copy that URL into `backend/.env` as `KAGGLE_NGROK_URL`.
+
+#### Step 2: Start the FastAPI Backend Proxy
+
+In the project root folder:
 
 ```bash
 python run.py
 ```
 
-You should see a message saying the server is running (usually at `http://0.0.0.0:8000`).
+You should see: `Uvicorn running on http://0.0.0.0:8000`
 
-#### Step 2: Start the Frontend
+Verify it works by visiting: http://localhost:8000/health
+
+#### Step 3: Start the Frontend
 
 In your **frontend** folder terminal:
 
@@ -70,7 +105,7 @@ In your **frontend** folder terminal:
 npm run dev
 ```
 
-You should see a message saying the server is ready (usually at `http://localhost:3000`).
+You should see the server is ready at `http://localhost:3000`.
 
 ---
 

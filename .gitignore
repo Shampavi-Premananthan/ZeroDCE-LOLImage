@@ -1,81 +1,21 @@
-# Global .gitignore for low-light-image-enhancer
-
-# Node / Next.js (frontend)
-# Ignore node modules, build artifacts and typical Next.js artifacts
-**/node_modules/
-**/dist/
-**/build/
-**/out/
-**/.next/
-**/.vercel/
-**/npm-debug.log*
-**/yarn-debug.log*
-**/yarn-error.log*
-**/.pnp
-**/.pnp.*
-package-lock.json
-**/package-lock.json
-
-# Python (backend)
-# Bytecode / caches
+# Python
 __pycache__/
-**/__pycache__/
-*.py[cod]
 *.pyc
 *.pyo
 *.pyd
-*$py.class
-
-# Virtual environments
+.Python
+*.egg-info/
+dist/
+build/
 .venv/
 venv/
-venv*/
-.env
-.env.*
-.python-version
+env/
 
-# Build / packaging
-build/
-dist/
-*.egg-info/
-*.egg
-*.whl
-pip-wheel-metadata/
+# Secrets — never commit these
+backend/.env
+frontend/.env.local
 
-# Test / coverage
-.coverage
-.coverage.*
-.pytest_cache/
-.mypy_cache/
-
-# Static and runtime assets
-*.log
-*.sqlite3
-*.db
-
-# Backend uploads (do NOT track user uploaded images)
-backend/uploads/
-
-# IDE and editor files
-.vscode/
-.idea/
-*.sublime-workspace
-*.sublime-project
-
-# OS files
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Misc
-*.pem
-*.key
-
-# Ignore frontend-specific next-env.d.ts in root if present
-next-env.d.ts
-
-# Allow any README or example env file to be committed
-!.env.example
-
-# Keep frontend .gitignore intact if present
-# (frontend/.gitignore exists, but the global patterns still apply)
+# Uploaded/processed images (runtime artifacts)
+uploads/
+outputs/
+sessions/
